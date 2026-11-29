@@ -59,6 +59,16 @@ export default function How() {
       </section>
 
       <section className="mt-14">
+        <h2 className="text-xl font-bold">Any plant, anywhere in the state</h2>
+        <p className="mt-3 text-sm leading-relaxed text-ink-2">
+          This season every cropland cell in Madhya Pradesh is scored, about 3 lakh square kilometres in 54 tiles. That is why a plant
+          that does not exist yet can be placed on the map and get its catchment at once. Filling a whole season took under an hour
+          of downloading the first time; after that each new satellite pass adds only a few scenes, so the map refreshes in minutes.
+          The scores agree with the dedicated plant runs on 99.9% of flagged fields.
+        </p>
+      </section>
+
+      <section className="mt-14">
         <h2 className="text-xl font-bold">Data</h2>
         <p className="mt-3 text-sm leading-relaxed text-ink-2">
           NASA FIRMS VIIRS active fires (418,615 detections over the state, 2014 to 2026). Copernicus Sentinel-1 RTC and Sentinel-2 L2A

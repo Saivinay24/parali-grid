@@ -250,13 +250,13 @@ export default function PlantView({ id, name, lat, lon, feedTpd, seasons, initia
                     <dd className="display text-2xl">{n0(hot.length)}</dd>
                   </div>
                   <div className="bg-chalk p-3">
-                    <dt className="text-muted">Straw in them (estimate)</dt>
+                    <dt className="text-muted" title="Assumes each flagged field is harvested paddy at the state average yield">Straw in them (upper estimate)</dt>
                     <dd className="display text-2xl">{n0(hotTonnes)} t</dd>
                   </div>
                   <div className="col-span-2 bg-chalk p-3">
                     <dt className="text-muted">Against your need for the next {WINDOW_DAYS} days</dt>
                     <dd className="display text-2xl">
-                      {needWindow ? `${(hotTonnes / needWindow).toFixed(1)}x` : "n/a"}{" "}
+                      {needWindow ? (hotTonnes / needWindow > 10 ? "More than 10x" : `${(hotTonnes / needWindow).toFixed(1)}x`) : "n/a"}{" "}
                       <span className="text-base font-normal text-ink-2">of {n0(needWindow)} t is lying in the catchment</span>
                     </dd>
                   </div>

@@ -51,7 +51,7 @@ uv run python -m scripts.pull_imagery bhopal 2021,2022,2023,2024,2025,2026   # p
 uv run python -m scripts.train_eval            # dev: 2024 validation only
 uv run python -m scripts.train_eval --final    # the one 2025 test run
 uv run python -m scripts.export_web && uv run python -m scripts.export_state_fires 2025
-uv run python -m scripts.verify                # 12 numbered checks
+uv run python -m scripts.verify                # 13 numbered checks
 
 # web
 cd web && npm install && npm run build && npm start
