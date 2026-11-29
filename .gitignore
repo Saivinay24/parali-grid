@@ -10,3 +10,4 @@ data/interim/
 node_modules/
 .next/
 .vercel/
+data/logs/

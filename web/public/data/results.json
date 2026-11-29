@@ -1,0 +1,150 @@
+{
+ "run": {
+  "commit": "6bafefe",
+  "seconds": 21.7,
+  "best_iteration": 395,
+  "train_years": [
+   2021,
+   2022,
+   2023
+  ],
+  "valid_year": 2024,
+  "test_year": 2025,
+  "regions": [
+   "sheopur",
+   "narmadapuram",
+   "seoni",
+   "gwalior_datia",
+   "bhopal",
+   "jabalpur"
+  ],
+  "missing": {
+   "train": [],
+   "valid": [],
+   "test": []
+  }
+ },
+ "task1_straw_lying_now": {
+  "model": {
+   "auroc": 0.911775660161641,
+   "ap": 0.4881739155731996,
+   "precision_at_1pct": 0.31583076131687243,
+   "n": 674664,
+   "positives": 39996
+  },
+  "climatology": {
+   "auroc": 0.7934696064545855,
+   "ap": 0.2838297675933802,
+   "precision_at_1pct": 0.25649755658436213,
+   "n": 674664,
+   "positives": 39996
+  },
+  "persistence": {
+   "auroc": 0.818073989591066,
+   "ap": 0.2770267454137575,
+   "precision_at_1pct": 0.20702803497942388,
+   "n": 674664,
+   "positives": 39996
+  }
+ },
+ "task1_pass": true,
+ "task1_ap_lift_vs_best_baseline": 1.719953194876186,
+ "task2_supply_outlook": {
+  "model": {
+   "mean_corr": 0.7370541285753268,
+   "median_peak_week_error": 0.0,
+   "regions": 6
+  },
+  "last_year": {
+   "mean_corr": 0.7458883131296282,
+   "median_peak_week_error": 0.5,
+   "regions": 6
+  }
+ },
+ "task2_pass": false,
+ "per_region_task1": {
+  "bhopal": {
+   "auroc": 0.9019965199359974,
+   "ap": 0.314575809240048,
+   "precision_at_1pct": 0.24722222222222223,
+   "n": 108888,
+   "positives": 2811
+  },
+  "gwalior_datia": {
+   "auroc": 0.9241021425528652,
+   "ap": 0.6405993701785669,
+   "precision_at_1pct": 0.4012345679012346,
+   "n": 130128,
+   "positives": 12245
+  },
+  "jabalpur": {
+   "auroc": 0.9333255178802108,
+   "ap": 0.5700073275685518,
+   "precision_at_1pct": 0.3385416666666667,
+   "n": 115944,
+   "positives": 7357
+  },
+  "narmadapuram": {
+   "auroc": 0.8928805778550162,
+   "ap": 0.3921768658935424,
+   "precision_at_1pct": 0.3,
+   "n": 107328,
+   "positives": 6371
+  },
+  "seoni": {
+   "auroc": 0.8907459768365121,
+   "ap": 0.2997684926456364,
+   "precision_at_1pct": 0.22048611111111113,
+   "n": 115464,
+   "positives": 4282
+  },
+  "sheopur": {
+   "auroc": 0.8914358444881215,
+   "ap": 0.3931080488754693,
+   "precision_at_1pct": 0.3875,
+   "n": 96912,
+   "positives": 6930
+  }
+ },
+ "feature_importance_gain": {
+  "clim_rate": 1140428.0,
+  "nbr_fires": 664786.0,
+  "ndvi_slope16": 286245.0,
+  "doy": 151054.0,
+  "vv_last": 118674.0,
+  "ndvi_last": 84575.0,
+  "vh_last": 72671.0,
+  "ndvi_max": 62979.0,
+  "vh_drop": 54331.0,
+  "ndvi_drop": 44878.0,
+  "ndvi_age": 35692.0,
+  "days_since_ndvi_max": 34791.0,
+  "vh_change12": 22756.0,
+  "vh_max": 22446.0,
+  "vh_age": 19891.0,
+  "cell_fires_so_far": 7692.0
+ },
+ "valid_2024": {
+  "model": {
+   "auroc": 0.928301602690893,
+   "ap": 0.5619038096220446,
+   "precision_at_1pct": 0.3643261316872428,
+   "n": 674664,
+   "positives": 39417
+  },
+  "climatology": {
+   "auroc": 0.8033257001021036,
+   "ap": 0.355418807865153,
+   "precision_at_1pct": 0.3055941358024692,
+   "n": 674664,
+   "positives": 39417
+  },
+  "persistence": {
+   "auroc": 0.8502264649984947,
+   "ap": 0.27101201555621723,
+   "precision_at_1pct": 0.22374935699588475,
+   "n": 674664,
+   "positives": 39417
+  }
+ }
+}

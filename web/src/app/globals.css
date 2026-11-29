@@ -1,26 +1,62 @@
 @import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+/* Parali Grid tokens: a field-survey sheet. Chalk paper, paddy-night ink, straw gold, ember for fire, radar teal for satellite. */
+@theme inline {
+  --color-chalk: #eef1ea;
+  --color-chalk-2: #e2e7dd;
+  --color-ink: #17251d;
+  --color-ink-2: #3e4b43;
+  --color-muted: #6a756d;
+  --color-straw: #d4a12a;
+  --color-straw-deep: #9a6f12;
+  --color-ember: #c2410c;
+  --color-radar: #2b6f77;
+  --color-rule: #c9d1c4;
+  --font-sans: var(--font-archivo);
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  background: var(--color-chalk);
+  color: var(--color-ink);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.display {
+  font-variation-settings: "wdth" 118;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+
+.condensed {
+  font-variation-settings: "wdth" 78;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-radar);
+  outline-offset: 2px;
+}
+
+input[type="range"] {
+  accent-color: var(--color-straw-deep);
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }

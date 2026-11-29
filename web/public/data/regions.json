@@ -1,0 +1,249 @@
+{
+ "generated": "2026-11-29T20:12",
+ "cbg_kg_per_t_straw": 110.0,
+ "regions": [
+  {
+   "id": "bhopal",
+   "name": "Reliance CBG, Bhopal (Adampur Chhawani)",
+   "lat": 23.17,
+   "lon": 77.52,
+   "status": "operating",
+   "feed_tpd": 260,
+   "cbg_tpd": 22.5,
+   "kind": "plant",
+   "in_training": true,
+   "seasons": {
+    "2025": {
+     "cells": 4537,
+     "cropland_straw_potential_t": 917340,
+     "peak_straw_at_risk_t": 83603,
+     "fire_cell_days": 1040,
+     "last_date": "2025-12-03",
+     "eval": {
+      "auroc": 0.9019965199359974,
+      "ap": 0.314575809240048,
+      "precision_at_1pct": 0.24722222222222223,
+      "n": 108888,
+      "positives": 2811
+     }
+    }
+   }
+  },
+  {
+   "id": "indore",
+   "name": "Reliance CBG, Indore",
+   "lat": 22.72,
+   "lon": 75.86,
+   "status": "operating",
+   "feed_tpd": 260,
+   "cbg_tpd": 22.5,
+   "kind": "plant",
+   "in_training": false,
+   "seasons": {
+    "2025": {
+     "cells": 5763,
+     "cropland_straw_potential_t": 1254745,
+     "peak_straw_at_risk_t": 13650,
+     "fire_cell_days": 37,
+     "last_date": "2025-12-03",
+     "eval": {
+      "auroc": 0.6183632893177485,
+      "ap": 0.0011971635179141697,
+      "precision_at_1pct": 0.0014367816091954023,
+      "n": 138312,
+      "positives": 122
+     }
+    }
+   }
+  },
+  {
+   "id": "satna",
+   "name": "Reliance CBG, Satna",
+   "lat": 24.6,
+   "lon": 80.83,
+   "status": "operating",
+   "feed_tpd": 260,
+   "cbg_tpd": 22.5,
+   "kind": "plant",
+   "in_training": false,
+   "seasons": {
+    "2025": {
+     "cells": 5207,
+     "cropland_straw_potential_t": 1099110,
+     "peak_straw_at_risk_t": 143361,
+     "fire_cell_days": 2097,
+     "last_date": "2025-12-03",
+     "eval": {
+      "auroc": 0.8439449466400851,
+      "ap": 0.25598327354409406,
+      "precision_at_1pct": 0.2548076923076923,
+      "n": 124968,
+      "positives": 5849
+     }
+    }
+   }
+  },
+  {
+   "id": "jabalpur",
+   "name": "Reliance CBG, Jabalpur",
+   "lat": 23.18,
+   "lon": 79.95,
+   "status": "in progress",
+   "feed_tpd": 260,
+   "cbg_tpd": 22.5,
+   "kind": "plant",
+   "in_training": true,
+   "seasons": {
+    "2025": {
+     "cells": 4831,
+     "cropland_straw_potential_t": 955282,
+     "peak_straw_at_risk_t": 209683,
+     "fire_cell_days": 3609,
+     "last_date": "2025-12-03",
+     "eval": {
+      "auroc": 0.9333255178802108,
+      "ap": 0.5700073275685518,
+      "precision_at_1pct": 0.3385416666666667,
+      "n": 115944,
+      "positives": 7357
+     }
+    }
+   }
+  },
+  {
+   "id": "rewa",
+   "name": "IOC-GPS Renewables CBG, Rewa",
+   "lat": 24.53,
+   "lon": 81.3,
+   "status": "under construction",
+   "feed_tpd": 128,
+   "cbg_tpd": 15,
+   "kind": "plant",
+   "in_training": false,
+   "seasons": {
+    "2025": {
+     "cells": 5520,
+     "cropland_straw_potential_t": 1179735,
+     "peak_straw_at_risk_t": 113297,
+     "fire_cell_days": 1420,
+     "last_date": "2025-12-03",
+     "eval": {
+      "auroc": 0.860948368597474,
+      "ap": 0.22217276287055157,
+      "precision_at_1pct": 0.20606060606060606,
+      "n": 132480,
+      "positives": 3979
+     }
+    }
+   }
+  },
+  {
+   "id": "balaghat",
+   "name": "Reliance CBG, Balaghat",
+   "lat": 21.81,
+   "lon": 80.18,
+   "status": "under development",
+   "feed_tpd": null,
+   "cbg_tpd": null,
+   "kind": "plant",
+   "in_training": false,
+   "seasons": {}
+  },
+  {
+   "id": "sheopur",
+   "name": "Sheopur",
+   "lat": 25.67,
+   "lon": 76.7,
+   "kind": "burn_belt",
+   "in_training": true,
+   "seasons": {
+    "2025": {
+     "cells": 4038,
+     "cropland_straw_potential_t": 814926,
+     "peak_straw_at_risk_t": 110222,
+     "fire_cell_days": 3547,
+     "last_date": "2025-12-03",
+     "eval": {
+      "auroc": 0.8914358444881215,
+      "ap": 0.3931080488754693,
+      "precision_at_1pct": 0.3875,
+      "n": 96912,
+      "positives": 6930
+     }
+    }
+   }
+  },
+  {
+   "id": "narmadapuram",
+   "name": "Narmadapuram (Hoshangabad)",
+   "lat": 22.75,
+   "lon": 77.72,
+   "kind": "burn_belt",
+   "in_training": true,
+   "seasons": {
+    "2025": {
+     "cells": 4472,
+     "cropland_straw_potential_t": 950936,
+     "peak_straw_at_risk_t": 212528,
+     "fire_cell_days": 2491,
+     "last_date": "2025-12-03",
+     "eval": {
+      "auroc": 0.8928805778550162,
+      "ap": 0.3921768658935424,
+      "precision_at_1pct": 0.3,
+      "n": 107328,
+      "positives": 6371
+     }
+    }
+   }
+  },
+  {
+   "id": "seoni",
+   "name": "Seoni",
+   "lat": 22.09,
+   "lon": 79.55,
+   "kind": "burn_belt",
+   "in_training": true,
+   "seasons": {
+    "2025": {
+     "cells": 4811,
+     "cropland_straw_potential_t": 995272,
+     "peak_straw_at_risk_t": 99156,
+     "fire_cell_days": 1646,
+     "last_date": "2025-12-03",
+     "eval": {
+      "auroc": 0.8907459768365121,
+      "ap": 0.2997684926456364,
+      "precision_at_1pct": 0.22048611111111113,
+      "n": 115464,
+      "positives": 4282
+     }
+    }
+   }
+  },
+  {
+   "id": "gwalior_datia",
+   "name": "Gwalior and Datia",
+   "lat": 25.98,
+   "lon": 78.3,
+   "kind": "burn_belt",
+   "in_training": true,
+   "seasons": {
+    "2025": {
+     "cells": 5422,
+     "cropland_straw_potential_t": 1143099,
+     "peak_straw_at_risk_t": 270195,
+     "fire_cell_days": 6158,
+     "last_date": "2025-12-03",
+     "eval": {
+      "auroc": 0.9241021425528652,
+      "ap": 0.6405993701785669,
+      "precision_at_1pct": 0.4012345679012346,
+      "n": 130128,
+      "positives": 12245
+     }
+    }
+   }
+  }
+ ]
+}
