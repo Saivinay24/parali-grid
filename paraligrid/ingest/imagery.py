@@ -92,7 +92,10 @@ def sentinel1_backscatter(bbox, start: dt.date, end: dt.date) -> pd.DataFrame:
     """Cell-level VH and VV backscatter (dB) for every Sentinel-1 RTC day in [start, end]."""
     bbox = aligned_bbox(bbox)
     items = list(_catalog().search(collections=["sentinel-1-rtc"], bbox=bbox, datetime=f"{start}/{end}").items())
-    items = [i for i in items if {"vh", "vv"} <= set(i.assets)]  # some 2026 scenes are single-polarisation
+    items = [i for i in items if {"vh", "vv"} <= set(i.assets)]
+    for it in items:  # Sentinel-1D items tag VH as ["data", "overview"]; odc-stac skips "overview" assets
+        it.assets["vh"].roles = ["data"]
+        it.assets["vv"].roles = ["data"]
     if not items:
         return pd.DataFrame(columns=["ix", "iy", "date", "vh_db", "vv_db"])
     ds = load(items, bands=["vh", "vv"], bbox=bbox, crs="EPSG:4326", resolution=FINE_DEG,
