@@ -10,6 +10,15 @@ India's CBG plants run at 20 to 60% of capacity, and the regulator names inconsi
 
 Built for BUILD 2036 (TiE Global Summit 2026), Frontier 2: Climate and Clean Energy. Team davincible.
 
+**Live: https://parali-grid.vercel.app** (pick a plant, or place a new one anywhere in Madhya Pradesh)
+
+| Page | What it is |
+|---|---|
+| [Plants](https://parali-grid.vercel.app/) | This season's straw map for all of Madhya Pradesh; pick a plant or place a new one |
+| [Plant console](https://parali-grid.vercel.app/plant/jabalpur) | Inputs (date, daily need, crews, radius) to straw now, season outlook, baler plan and a downloadable dispatch sheet |
+| [Season replay](https://parali-grid.vercel.app/replay) | The 2025 season, statewide and per catchment, flags against the fires that followed |
+| [Accuracy](https://parali-grid.vercel.app/accuracy) | Held-out 2025 test and the live 2026 check |
+
 ## Results (held-out 2025 season, scored once)
 
 The pass mark was committed in `eval/BAR.md` before any model was trained. Train 2021 to 2023, tune 2024, test 2025. Six Madhya Pradesh regions, every cropland cell, a prediction every 3 days, 674,664 predictions.
@@ -51,6 +60,7 @@ uv run python -m scripts.pull_imagery bhopal 2021,2022,2023,2024,2025,2026   # p
 uv run python -m scripts.train_eval            # dev: 2024 validation only
 uv run python -m scripts.train_eval --final    # the one 2025 test run
 uv run python -m scripts.export_web && uv run python -m scripts.export_state_fires 2025
+uv run python -m scripts.state_predict         # all of MP, 2026 (after scripts.pull_state)
 uv run python -m scripts.verify                # 13 numbered checks
 
 # web
