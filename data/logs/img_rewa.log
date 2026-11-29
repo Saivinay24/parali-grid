@@ -1,0 +1,28 @@
+  cached rewa_2025_s1.parquet: 160904 rows in 82s
+  cached rewa_2025_s2.parquet: 137285 rows in 157s
+rewa 2025 done in 239s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/saivinay/Desktop/hackathons/2026-build2036-tie/paraligrid/scripts/pull_imagery.py", line 45, in <module>
+    main(sys.argv[1], [int(v) for v in sys.argv[2].split(",")])
+  File "/Users/saivinay/Desktop/hackathons/2026-build2036-tie/paraligrid/scripts/pull_imagery.py", line 39, in main
+    cached(OUT / f"{region_id}_{y}_s1.parquet", sentinel1_backscatter, bbox, start, end)
+  File "/Users/saivinay/Desktop/hackathons/2026-build2036-tie/paraligrid/paraligrid/ingest/imagery.py", line 118, in cached
+    df = fn(*args)
+         ^^^^^^^^^
+  File "/Users/saivinay/Desktop/hackathons/2026-build2036-tie/paraligrid/paraligrid/ingest/imagery.py", line 97, in sentinel1_backscatter
+    ds = load(items, bands=["vh", "vv"], bbox=bbox, crs="EPSG:4326", resolution=FINE_DEG,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/saivinay/Desktop/hackathons/2026-build2036-tie/paraligrid/.venv/lib/python3.12/site-packages/odc/stac/_stac_load.py", line 414, in load
+    bands_to_load = collection.resolve_bands(bands)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/saivinay/Desktop/hackathons/2026-build2036-tie/paraligrid/.venv/lib/python3.12/site-packages/odc/stac/model.py", line 151, in resolve_bands
+    for band, k in ((band, self.band_key(band)) for band in query)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/saivinay/Desktop/hackathons/2026-build2036-tie/paraligrid/.venv/lib/python3.12/site-packages/odc/stac/model.py", line 151, in <genexpr>
+    for band, k in ((band, self.band_key(band)) for band in query)
+                           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/saivinay/Desktop/hackathons/2026-build2036-tie/paraligrid/.venv/lib/python3.12/site-packages/odc/stac/model.py", line 177, in band_key
+    raise ValueError(f"No such band/alias: {band}")
+ValueError: No such band/alias: vh

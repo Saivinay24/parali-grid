@@ -1,0 +1,40 @@
+  cached narmadapuram_2025_s1.parquet: 74521 rows in 82s
+  cached narmadapuram_2025_s2.parquet: 136689 rows in 266s
+narmadapuram 2025 done in 348s
+  cached narmadapuram_2024_s1.parquet: 65465 rows in 70s
+  cached narmadapuram_2024_s2.parquet: 110719 rows in 189s
+narmadapuram 2024 done in 259s
+  cached narmadapuram_2023_s1.parquet: 55940 rows in 60s
+  cached narmadapuram_2023_s2.parquet: 111738 rows in 343s
+narmadapuram 2023 done in 403s
+  cached narmadapuram_2022_s1.parquet: 83524 rows in 83s
+  cached narmadapuram_2022_s2.parquet: 131613 rows in 290s
+narmadapuram 2022 done in 373s
+  cached narmadapuram_2021_s1.parquet: 83225 rows in 82s
+  cached narmadapuram_2021_s2.parquet: 73485 rows in 201s
+narmadapuram 2021 done in 282s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/saivinay/Desktop/hackathons/2026-build2036-tie/paraligrid/scripts/pull_imagery.py", line 45, in <module>
+    main(sys.argv[1], [int(v) for v in sys.argv[2].split(",")])
+  File "/Users/saivinay/Desktop/hackathons/2026-build2036-tie/paraligrid/scripts/pull_imagery.py", line 39, in main
+    cached(OUT / f"{region_id}_{y}_s1.parquet", sentinel1_backscatter, bbox, start, end)
+  File "/Users/saivinay/Desktop/hackathons/2026-build2036-tie/paraligrid/paraligrid/ingest/imagery.py", line 118, in cached
+    df = fn(*args)
+         ^^^^^^^^^
+  File "/Users/saivinay/Desktop/hackathons/2026-build2036-tie/paraligrid/paraligrid/ingest/imagery.py", line 97, in sentinel1_backscatter
+    ds = load(items, bands=["vh", "vv"], bbox=bbox, crs="EPSG:4326", resolution=FINE_DEG,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/saivinay/Desktop/hackathons/2026-build2036-tie/paraligrid/.venv/lib/python3.12/site-packages/odc/stac/_stac_load.py", line 414, in load
+    bands_to_load = collection.resolve_bands(bands)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/saivinay/Desktop/hackathons/2026-build2036-tie/paraligrid/.venv/lib/python3.12/site-packages/odc/stac/model.py", line 151, in resolve_bands
+    for band, k in ((band, self.band_key(band)) for band in query)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/saivinay/Desktop/hackathons/2026-build2036-tie/paraligrid/.venv/lib/python3.12/site-packages/odc/stac/model.py", line 151, in <genexpr>
+    for band, k in ((band, self.band_key(band)) for band in query)
+                           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/saivinay/Desktop/hackathons/2026-build2036-tie/paraligrid/.venv/lib/python3.12/site-packages/odc/stac/model.py", line 177, in band_key
+    raise ValueError(f"No such band/alias: {band}")
+ValueError: No such band/alias: vh

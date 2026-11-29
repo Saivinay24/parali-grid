@@ -16,3 +16,9 @@ VIIRS_NOAA20_SP 2020: 20723 detections
 VIIRS_NOAA20_SP 2021: 15690 detections
 VIIRS_NOAA20_SP 2022: 22433 detections
 VIIRS_NOAA20_SP 2023: 21261 detections
+VIIRS_NOAA20_SP 2024: 31223 detections
+VIIRS_NOAA20_SP 2025: 33947 detections
+VIIRS_NOAA20_NRT 2026: 23639 detections
+VIIRS_NOAA21_NRT 2026: 21350 detections
+VIIRS_SNPP_NRT 2026: 5658 detections
+wrote /Users/saivinay/Desktop/hackathons/2026-build2036-tie/paraligrid/data/interim/fires.parquet rows=418615

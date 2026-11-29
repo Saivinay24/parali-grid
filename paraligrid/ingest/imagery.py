@@ -92,6 +92,7 @@ def sentinel1_backscatter(bbox, start: dt.date, end: dt.date) -> pd.DataFrame:
     """Cell-level VH and VV backscatter (dB) for every Sentinel-1 RTC day in [start, end]."""
     bbox = aligned_bbox(bbox)
     items = list(_catalog().search(collections=["sentinel-1-rtc"], bbox=bbox, datetime=f"{start}/{end}").items())
+    items = [i for i in items if {"vh", "vv"} <= set(i.assets)]  # some 2026 scenes are single-polarisation
     if not items:
         return pd.DataFrame(columns=["ix", "iy", "date", "vh_db", "vv_db"])
     ds = load(items, bands=["vh", "vv"], bbox=bbox, crs="EPSG:4326", resolution=FINE_DEG,
@@ -120,3 +121,20 @@ def cached(path: Path, fn, *args) -> pd.DataFrame:
     df.to_parquet(path, index=False)
     print(f"  cached {path.name}: {len(df)} rows in {time.time() - t0:.0f}s", flush=True)
     return df
+
+
+WORLDCOVER_CROPLAND = 40  # ESA WorldCover class "Cropland"
+
+
+def worldcover_cropland(bbox) -> pd.DataFrame:
+    """Share of each cell classed as cropland in ESA WorldCover (10 m, 2021)."""
+    bbox = aligned_bbox(bbox)
+    items = list(_catalog().search(collections=["esa-worldcover"], bbox=bbox).items())
+    items = [i for i in items if "2021" in str(i.properties.get("esa_worldcover:product_version", i.id))] or items
+    ds = load(items, bands=["map"], bbox=bbox, crs="EPSG:4326", resolution=FINE_DEG,
+              resampling="mode", fail_on_error=False)
+    m = ds["map"].values[0]
+    crop = (m == WORLDCOVER_CROPLAND).astype("float32")
+    valid = m > 0
+    df = _coarsen_to_cells(crop, valid, ds.latitude.values, ds.longitude.values, 0.5)
+    return df.rename(columns={"value": "cropland"})
