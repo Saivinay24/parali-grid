@@ -21,6 +21,12 @@ const nextConfig: NextConfig = {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
     },
   },
+  async redirects() {
+    return [
+      { source: "/proof", destination: "/accuracy", permanent: true },
+      { source: "/live", destination: "/", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

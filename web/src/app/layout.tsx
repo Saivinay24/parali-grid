@@ -24,26 +24,21 @@ function Logo() {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={archivo.variable}>
-      <body className="min-h-dvh">
+      <body className="flex min-h-dvh flex-col">
         <header className="border-b border-rule">
-          <nav className="mx-auto flex max-w-7xl items-center gap-6 px-5 py-3 text-sm" aria-label="Main">
+          <nav className="flex items-center gap-5 overflow-x-auto px-5 py-3 text-sm whitespace-nowrap" aria-label="Main">
             <Link href="/" className="flex items-center gap-2 font-bold condensed text-base">
               <Logo />
               Parali Grid
             </Link>
-            <Link href="/#plants" className="text-ink-2 hover:text-ink">Plants</Link>
-            <Link href="/live" className="text-ink-2 hover:text-ink">Live fires</Link>
-            <Link href="/proof" className="text-ink-2 hover:text-ink">How accurate</Link>
+            <Link href="/" className="text-ink-2 hover:text-ink">Plants</Link>
+            <Link href="/replay" className="text-ink-2 hover:text-ink">Season replay</Link>
+            <Link href="/accuracy" className="text-ink-2 hover:text-ink">Accuracy</Link>
+            <Link href="/why" className="ml-auto text-ink-2 hover:text-ink">Why Parali Grid</Link>
+            <Link href="/how" className="text-ink-2 hover:text-ink">How it works</Link>
           </nav>
         </header>
         {children}
-        <footer className="mt-24 border-t border-rule">
-          <div className="mx-auto max-w-7xl px-5 py-8 text-xs text-muted leading-relaxed">
-            Data: NASA FIRMS VIIRS active fires, Copernicus Sentinel-1 and Sentinel-2 via Microsoft Planetary Computer,
-            ESA WorldCover 2021. Basemap: Sentinel-2 cloudless by EOX (CC BY-NC-SA 4.0). Plant locations are
-            approximate town centres from public announcements.
-          </div>
-        </footer>
       </body>
     </html>
   );

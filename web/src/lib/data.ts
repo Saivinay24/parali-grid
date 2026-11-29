@@ -2,7 +2,7 @@
 import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { RegionsFile, type RegionsFileT } from "./types";
+import { RegionsFile, Today, type RegionsFileT, type TodayT } from "./types";
 
 const DATA_DIR = path.join(process.cwd(), "public", "data");
 
@@ -40,4 +40,9 @@ export async function loadLiveCheck(): Promise<LiveCheck | null> {
   } catch {
     return null;
   }
+}
+
+/** Latest-pass snapshot per plant catchment. */
+export async function loadToday(): Promise<TodayT> {
+  return Today.parse(JSON.parse(await readFile(path.join(DATA_DIR, "today.json"), "utf8")));
 }

@@ -1,6 +1,7 @@
 "use client";
 /** Home hero: the 2025 burning season replayed day by day over Madhya Pradesh, with plant catchments. */
 import * as maplibregl from "maplibre-gl";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BASEMAP, circle, dayLabel, workerUrl } from "@/lib/basemap";
 import { StateFires, type StateFiresT } from "@/lib/types";
@@ -9,6 +10,7 @@ type PlantPin = { id: string; name: string; lat: number; lon: number; status?: s
 const SEASON_DAYS = 91;
 
 export default function StateMap({ plants }: { plants: PlantPin[] }) {
+  const router = useRouter();
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
   const data = useRef<StateFiresT | null>(null);
@@ -79,7 +81,7 @@ export default function StateMap({ plants }: { plants: PlantPin[] }) {
       });
       m.on("click", "plants", (e) => {
         const id = e.features?.[0]?.properties?.id;
-        if (id) window.location.href = `/plant/${id}`;
+        if (id) router.push(`/plant/${id}?season=2025&play=1`);
       });
       m.on("mouseenter", "plants", () => (m.getCanvas().style.cursor = "pointer"));
       m.on("mouseleave", "plants", () => (m.getCanvas().style.cursor = ""));
@@ -91,7 +93,7 @@ export default function StateMap({ plants }: { plants: PlantPin[] }) {
       }
     });
     return () => m.remove();
-  }, [plants]);
+  }, [plants, router]);
 
   useEffect(() => {
     const m = map.current;

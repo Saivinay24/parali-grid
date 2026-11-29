@@ -12,7 +12,7 @@ export default async function Proof() {
     ["Persistence", "Fires within 5 km in the last 5 days", t1.persistence],
   ];
   return (
-    <main className="mx-auto max-w-4xl px-5 pt-10">
+    <main className="mx-auto w-full max-w-4xl px-5 py-10">
       <h1 className="display text-4xl sm:text-5xl">How accurate it is, tested on a season it never saw</h1>
       <p className="mt-6 text-lg leading-relaxed text-ink-2">
         The model learned from the {r.run.train_years.join(", ")} seasons, tuned on {r.run.valid_year}, and was scored

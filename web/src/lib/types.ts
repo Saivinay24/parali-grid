@@ -52,3 +52,16 @@ export type RegionT = z.infer<typeof Region>;
 export type RegionsFileT = z.infer<typeof RegionsFile>;
 export type SeasonFileT = z.infer<typeof SeasonFile>;
 export type StateFiresT = z.infer<typeof StateFires>;
+
+/** Latest-pass snapshot for the home map (scripts/export_today.py). cells: [lat, lon, p0to100] */
+export const Today = z.object({
+  date: z.string(),
+  threshold: z.number(),
+  cells: z.array(z.tuple([z.number(), z.number(), z.number()])),
+  peak_cells: z.array(z.tuple([z.number(), z.number(), z.number()])),
+  plants: z.record(
+    z.string(),
+    z.object({ date: z.string(), flagged: z.number(), tonnes: z.number(), season_peak_flagged: z.number(), season_peak_date: z.string() }),
+  ),
+});
+export type TodayT = z.infer<typeof Today>;
