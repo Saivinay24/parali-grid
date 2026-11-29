@@ -37,7 +37,9 @@ export default function PlantView({ id, name, lat, lon, feedTpd, seasons }: Prop
         const d = SeasonFile.parse(j);
         setData(d);
         const peak = d.series.reduce((b, s, i, a) => (s.straw_at_risk_t > a[b].straw_at_risk_t ? i : b), 0);
-        setDi(season === "2025" ? peak : d.dates.length - 1);
+        // Live season: open on the strongest of the last ~3 weeks of passes, not the quiet tail.
+        const recent = d.series.map((x, i) => ({ i, t: x.straw_at_risk_t })).slice(-7);
+        setDi(season === "2025" ? peak : recent.reduce((b, x) => (x.t > b.t ? x : b)).i);
       })
       .catch((e: Error) => live && setError(e.message));
     return () => {
@@ -66,6 +68,8 @@ export default function PlantView({ id, name, lat, lon, feedTpd, seasons }: Prop
     return out;
   }, [data, date]);
   const caught = hot.filter((c) => firesNext.has(c.i)).length;
+  const lastFire = data ? Object.keys(data.fires).sort().at(-1) : undefined;
+  const outcomeKnown = !!(date && lastFire && Date.parse(date) + 10 * 864e5 <= Date.parse(lastFire));
 
   useEffect(() => {
     if (!box.current) return;
@@ -130,7 +134,6 @@ export default function PlantView({ id, name, lat, lon, feedTpd, seasons }: Prop
     });
   }, [ready, data, hot, firesNext, routes, lat, lon]);
 
-  const isLive = season === "2026";
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
       <aside className="flex flex-col gap-6">
@@ -162,7 +165,7 @@ export default function PlantView({ id, name, lat, lon, feedTpd, seasons }: Prop
                 <dt className="text-muted">Straw in them (estimate)</dt>
                 <dd className="display text-2xl">{Math.round(hotTonnes).toLocaleString("en-IN")} t</dd>
               </div>
-              {!isLive && (
+              {outcomeKnown && (
                 <div className="col-span-2 bg-chalk p-3">
                   <dt className="text-muted">Of the flagged fields, burned within 10 days (NASA fires)</dt>
                   <dd className="display text-2xl">
@@ -205,7 +208,7 @@ export default function PlantView({ id, name, lat, lon, feedTpd, seasons }: Prop
           <div ref={box} className="h-full w-full" role="img" aria-label={`Map of the ${name} catchment`} />
           <div className="absolute left-3 top-3 flex flex-col gap-1 bg-ink/85 px-3 py-2 text-xs text-chalk">
             <span className="flex items-center gap-2"><span className="inline-block h-2.5 w-2.5 rounded-full bg-yellow-300" />Straw lying now (model)</span>
-            {!isLive && <span className="flex items-center gap-2"><span className="inline-block h-2.5 w-2.5 rounded-full border-2 border-red-500" />Fire seen in the next 10 days</span>}
+            <span className="flex items-center gap-2"><span className="inline-block h-2.5 w-2.5 rounded-full border-2 border-red-500" />{outcomeKnown ? "Fire seen in the next 10 days" : "Fire seen since this date"}</span>
             <span className="flex items-center gap-2"><span className="inline-block h-0.5 w-3 bg-radar" />Baler route</span>
           </div>
           {!data && !error && <div className="absolute inset-0 grid place-items-center bg-chalk/60 text-sm">Loading satellite season</div>}

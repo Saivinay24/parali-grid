@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T20:12",
+ "generated": "2026-11-29T20:20",
  "cbg_kg_per_t_straw": 110.0,
  "regions": [
   {
@@ -26,6 +26,13 @@
       "n": 108888,
       "positives": 2811
      }
+    },
+    "2026": {
+     "cells": 4537,
+     "cropland_straw_potential_t": 917340,
+     "peak_straw_at_risk_t": 50889,
+     "fire_cell_days": 751,
+     "last_date": "2026-11-27"
     }
    }
   },
@@ -53,6 +60,13 @@
       "n": 138312,
       "positives": 122
      }
+    },
+    "2026": {
+     "cells": 5763,
+     "cropland_straw_potential_t": 1254745,
+     "peak_straw_at_risk_t": 13569,
+     "fire_cell_days": 139,
+     "last_date": "2026-11-27"
     }
    }
   },
@@ -80,6 +94,13 @@
       "n": 124968,
       "positives": 5849
      }
+    },
+    "2026": {
+     "cells": 5207,
+     "cropland_straw_potential_t": 1099110,
+     "peak_straw_at_risk_t": 100750,
+     "fire_cell_days": 1153,
+     "last_date": "2026-11-27"
     }
    }
   },
@@ -107,6 +128,13 @@
       "n": 115944,
       "positives": 7357
      }
+    },
+    "2026": {
+     "cells": 4831,
+     "cropland_straw_potential_t": 955282,
+     "peak_straw_at_risk_t": 153015,
+     "fire_cell_days": 2375,
+     "last_date": "2026-11-27"
     }
    }
   },
@@ -134,6 +162,13 @@
       "n": 132480,
       "positives": 3979
      }
+    },
+    "2026": {
+     "cells": 5520,
+     "cropland_straw_potential_t": 1179735,
+     "peak_straw_at_risk_t": 94426,
+     "fire_cell_days": 794,
+     "last_date": "2026-11-27"
     }
    }
   },
@@ -170,6 +205,13 @@
       "n": 96912,
       "positives": 6930
      }
+    },
+    "2026": {
+     "cells": 4038,
+     "cropland_straw_potential_t": 814926,
+     "peak_straw_at_risk_t": 142254,
+     "fire_cell_days": 2093,
+     "last_date": "2026-11-27"
     }
    }
   },
@@ -194,6 +236,13 @@
       "n": 107328,
       "positives": 6371
      }
+    },
+    "2026": {
+     "cells": 4472,
+     "cropland_straw_potential_t": 950936,
+     "peak_straw_at_risk_t": 195720,
+     "fire_cell_days": 2438,
+     "last_date": "2026-11-27"
     }
    }
   },
@@ -218,6 +267,13 @@
       "n": 115464,
       "positives": 4282
      }
+    },
+    "2026": {
+     "cells": 4811,
+     "cropland_straw_potential_t": 995272,
+     "peak_straw_at_risk_t": 68610,
+     "fire_cell_days": 1356,
+     "last_date": "2026-11-27"
     }
    }
   },
@@ -242,6 +298,13 @@
       "n": 130128,
       "positives": 12245
      }
+    },
+    "2026": {
+     "cells": 5422,
+     "cropland_straw_potential_t": 1143099,
+     "peak_straw_at_risk_t": 246672,
+     "fire_cell_days": 4669,
+     "last_date": "2026-11-27"
     }
    }
   }

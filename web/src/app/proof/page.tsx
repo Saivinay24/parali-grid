@@ -1,9 +1,9 @@
-import { loadResults } from "@/lib/data";
+import { loadLiveCheck, loadResults } from "@/lib/data";
 
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 
 export default async function Proof() {
-  const r = await loadResults();
+  const [r, live] = await Promise.all([loadResults(), loadLiveCheck()]);
   const t1 = r.task1_straw_lying_now;
   const t2 = r.task2_supply_outlook;
   const rows: [string, string, typeof t1.model][] = [
@@ -50,6 +50,23 @@ export default async function Proof() {
         the best baseline. Pass mark: 1.25 times, and AUROC above both baselines.{" "}
         <strong>{r.task1_pass ? "Passed." : "Not passed."}</strong>
       </p>
+
+      {live && (
+        <>
+          <h2 className="mt-12 text-2xl font-bold">And on this season, as it happens</h2>
+          <p className="mt-3 leading-relaxed text-ink-2">
+            The same frozen model, scored on 2026 predictions from {live.dates[0]} to {live.dates[1]}, every date whose
+            next 10 days NASA has already observed (fires up to {live.fires_observed_until}). This check was not part of
+            the pass mark.
+          </p>
+          <p className="mt-3 text-sm text-ink-2">
+            Average precision {live.model.ap.toFixed(3)} against {Math.max(live.climatology.ap, live.persistence.ap).toFixed(3)} for
+            the best baseline ({(live.model.ap / Math.max(live.climatology.ap, live.persistence.ap)).toFixed(2)} times). AUROC{" "}
+            {live.model.auroc.toFixed(3)}. Hit rate in the top 1%: {pct(live.model.precision_at_1pct)}, over{" "}
+            {live.model.n.toLocaleString("en-IN")} predictions.
+          </p>
+        </>
+      )}
 
       <h2 className="mt-12 text-2xl font-bold">Predicting the shape of the season</h2>
       <p className="mt-3 leading-relaxed text-ink-2">

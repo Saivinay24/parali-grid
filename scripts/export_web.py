@@ -95,6 +95,8 @@ def main() -> None:
             "regions": regions}
     (OUT / "regions.json").write_text(json.dumps(meta, indent=1))
     shutil.copy(ROOT / "results" / "results.json", OUT / "results.json")
+    if (ROOT / "results" / "live_2026.json").exists():
+        shutil.copy(ROOT / "results" / "live_2026.json", OUT / "live_2026.json")
     shutil.copy(ROOT / "results" / "weekly_curves_2025.csv", OUT / "weekly_curves_2025.csv")
     print("exported to", OUT)
 

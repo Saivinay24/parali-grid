@@ -27,3 +27,17 @@ export async function loadResults(): Promise<Results> {
   const raw = await readFile(path.join(DATA_DIR, "results.json"), "utf8");
   return JSON.parse(raw) as Results;
 }
+
+export type LiveCheck = {
+  fires_observed_until: string;
+  dates: [string, string];
+} & Record<"model" | "climatology" | "persistence", { auroc: number; ap: number; precision_at_1pct: number; n: number; positives: number }>;
+
+/** Out-of-time check on the 2026 season so far (scripts/live_check.py); null if not run. */
+export async function loadLiveCheck(): Promise<LiveCheck | null> {
+  try {
+    return JSON.parse(await readFile(path.join(DATA_DIR, "live_2026.json"), "utf8")) as LiveCheck;
+  } catch {
+    return null;
+  }
+}
