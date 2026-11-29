@@ -1,0 +1,71 @@
+train rows=2023992 pos=94439 missing=[]
+valid rows=674664 pos=39417 missing=[]
+VALID 2024: {
+ "model": {
+  "auroc": 0.928301602690893,
+  "ap": 0.5619038096220446,
+  "precision_at_1pct": 0.3643261316872428,
+  "n": 674664,
+  "positives": 39417
+ },
+ "climatology": {
+  "auroc": 0.8033257001021036,
+  "ap": 0.355418807865153,
+  "precision_at_1pct": 0.3055941358024692,
+  "n": 674664,
+  "positives": 39417
+ },
+ "persistence": {
+  "auroc": 0.8502264649984947,
+  "ap": 0.27101201555621723,
+  "precision_at_1pct": 0.22374935699588475,
+  "n": 674664,
+  "positives": 39417
+ }
+} {
+ "model": {
+  "mean_corr": 0.8672335854349176,
+  "median_peak_week_error": 1.0,
+  "regions": 6
+ }
+}
+importance: {'clim_rate': 1140428.0, 'nbr_fires': 664786.0, 'ndvi_slope16': 286245.0, 'doy': 151054.0, 'vv_last': 118674.0, 'ndvi_last': 84575.0, 'vh_last': 72671.0, 'ndvi_max': 62979.0, 'vh_drop': 54331.0, 'ndvi_drop': 44878.0, 'ndvi_age': 35692.0, 'days_since_ndvi_max': 34791.0, 'vh_change12': 22756.0, 'vh_max': 22446.0, 'vh_age': 19891.0, 'cell_fires_so_far': 7692.0}
+TEST 2025: {
+ "task1_straw_lying_now": {
+  "model": {
+   "auroc": 0.911775660161641,
+   "ap": 0.4881739155731996,
+   "precision_at_1pct": 0.31583076131687243,
+   "n": 674664,
+   "positives": 39996
+  },
+  "climatology": {
+   "auroc": 0.7934696064545855,
+   "ap": 0.2838297675933802,
+   "precision_at_1pct": 0.25649755658436213,
+   "n": 674664,
+   "positives": 39996
+  },
+  "persistence": {
+   "auroc": 0.818073989591066,
+   "ap": 0.2770267454137575,
+   "precision_at_1pct": 0.20702803497942388,
+   "n": 674664,
+   "positives": 39996
+  }
+ },
+ "task1_pass": true,
+ "task2_supply_outlook": {
+  "model": {
+   "mean_corr": 0.7370541285753268,
+   "median_peak_week_error": 0.0,
+   "regions": 6
+  },
+  "last_year": {
+   "mean_corr": 0.7458883131296282,
+   "median_peak_week_error": 0.5,
+   "regions": 6
+  }
+ },
+ "task2_pass": false
+}
