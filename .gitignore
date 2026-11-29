@@ -11,3 +11,4 @@ node_modules/
 .next/
 .vercel/
 data/logs/
+data/*.log
