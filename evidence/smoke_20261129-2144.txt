@@ -1,0 +1,17 @@
+200 0.112079  /
+200 0.385694  /plant/bhopal
+200 0.144066  /plant/jabalpur
+200 0.081841  /plant/new?lat=25.81&lon=78.53
+200 0.089368  /replay
+200 0.087350  /accuracy
+200 0.089992  /why
+200 0.087467  /how
+200 0.114144  /maplibre-gl-worker.mjs
+200 0.331457  /data/regions.json
+200 0.325611  /data/results.json
+200 0.105699  /data/state_today.json
+200 0.119953  /data/state/t78_25.json
+live fires last 24h: 657
+CSP header: present
+x-vercel-id: bom1::qqw9p-1795968882664-1234be657ade
+SMOKE PASS
