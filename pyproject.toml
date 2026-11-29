@@ -1,0 +1,25 @@
+[project]
+name = "paraligrid"
+version = "0.1.0"
+description = "Satellite straw supply intelligence for India's compressed biogas plants"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "pandas==3.1.1",
+  "numpy==2.5.5",
+  "pyarrow==26.0.1",
+  "lightgbm==4.7.0",
+  "scikit-learn==1.9.1",
+  "pystac-client==0.9.1",
+  "planetary-computer==1.0.0",
+  "odc-stac==0.5.3",
+  "xarray==2026.9.0",
+  "rioxarray==0.23.0",
+  "requests==2.34.2",
+  "python-dotenv==1.2.4",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "python-pptx"]
+
+[tool.uv]
+package = false
