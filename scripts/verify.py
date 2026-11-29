@@ -81,6 +81,31 @@ def main() -> int:
     claims = (ROOT.parent / "CLAIMS.md").read_text()
     need = [f"{t1['model']['ap']:.3f}", f"{best:.3f}", f"{RES['task1_ap_lift_vs_best_baseline']:.2f}x", f"{t1['model']['auroc']:.3f}"]
     ok.append(check(12, "headline numbers have a CLAIMS.md row", all(n in claims for n in need), f"looked for {need}"))
+    # 13: a plant placed on the statewide map gets the same scores as the dedicated catchment run.
+    sd = ROOT / "web" / "public" / "data"
+    st = sd / "state_today.json"
+    if st.exists():
+        from paraligrid.grid import cell_index
+        jab = json.loads((sd / "jabalpur_2026.json").read_text())
+        last = len(jab["dates"]) - 1
+        ref = {cell_index(c[0], c[1]): jab["p"][last][i] for i, c in enumerate(jab["cells"])}
+        got = {}
+        for tid, meta in json.loads(st.read_text())["tiles"].items():
+            x0, y0, x1, y1 = meta["bbox"]
+            if not (x0 <= 79.95 + 0.6 and x1 >= 79.95 - 0.6 and y0 <= 23.18 + 0.6 and y1 >= 23.18 - 0.6):
+                continue
+            t = json.loads((sd / "state" / f"{tid}.json").read_text())
+            if not t["cells"] or t["dates"][-1] != jab["dates"][last]:
+                continue
+            dense = dict((i, v) for i, v in t["ps"][-1])
+            for i, c in enumerate(t["cells"]):
+                k = cell_index(c[0], c[1])
+                if k in ref:
+                    got[k] = dense.get(i, 0)
+        diffs = [abs(got[k] - ref[k]) for k in got]
+        agree = sum((got[k] >= 35) == (ref[k] >= 35) for k in got) / max(1, len(got))
+        ok.append(check(13, "statewide tiles agree with the Jabalpur catchment on which fields are flagged (>= 98%)", len(got) > 0.9 * len(ref) and agree >= 0.98,
+                        f"matched {len(got)}/{len(ref)} cells, flag agreement {agree:.4f}, max score diff {max(diffs) if diffs else 0} (resampling noise, see HONEST_LOG)"))
     ts = dt.datetime.now().strftime("%Y%m%d-%H%M")
     (ROOT / "evidence" / f"verify_{ts}.txt").write_text("\n".join(out) + f"\n{sum(ok)}/{len(ok)} PASS at commit {git('rev-parse', '--short', 'HEAD')}\n")
     print(f"{sum(ok)}/{len(ok)} PASS")

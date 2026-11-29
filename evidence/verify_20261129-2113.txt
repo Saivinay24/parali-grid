@@ -1,0 +1,14 @@
+[01] PASS  fire history covers 2014 to 2026  ::  rows=418615 years=2014..2026
+[02] PASS  pass mark committed before the first trained model  ::  BAR.md at 1795955766, first model commit at 1795962972
+[03] PASS  train, validation and test seasons are disjoint  ::  train=[2021, 2022, 2023] valid=2024 test=2025
+[04] PASS  unit tests (incl. strictly-future labels) pass  ::  7 passed in 0.18s
+[05] PASS  2025 test numbers reproduce from saved model + cached data  ::  recomputed AP=0.488174 AUROC=0.911776
+[06] PASS  Task 1 pass flag matches the BAR.md rule  ::  AP 0.488 vs 1.25x0.284; flag=True
+[07] PASS  Task 2 result reported as is (not flipped)  ::  task2_pass=False
+[08] PASS  web app shows the same results file  ::  web/public/data/results.json == results/results.json
+[09] PASS  live 2026 check only scores dates with a fully observed 10-day outcome  ::  last scored 2026-11-18, fires to 2026-11-28 (10 d)
+[10] PASS  no API key value in any tracked file  ::  103 files scanned, leaks=[]
+[11] PASS  every season listed in regions.json has its data file  ::  missing=[]
+[12] PASS  headline numbers have a CLAIMS.md row  ::  looked for ['0.488', '0.284', '1.72x', '0.912']
+[13] PASS  statewide tiles agree with the Jabalpur catchment on which fields are flagged (>= 98%)  ::  matched 4831/4831 cells, flag agreement 0.9994, max score diff 7 (resampling noise, see HONEST_LOG)
+13/13 PASS at commit 5c3feaf
