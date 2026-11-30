@@ -12,6 +12,8 @@ Built for BUILD 2036 (TiE Global Summit 2026), Frontier 2: Climate and Clean Ene
 
 **Live: https://parali-grid.vercel.app** (pick a plant, or place a new one anywhere in Madhya Pradesh)
 
+**Demo video (1:43): https://youtu.be/Tm9FKIL_rHQ**
+
 | Page | What it is |
 |---|---|
 | [Plants](https://parali-grid.vercel.app/) | This season's straw map for all of Madhya Pradesh; pick a plant or place a new one |
